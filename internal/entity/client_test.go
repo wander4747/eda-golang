@@ -47,3 +47,20 @@ func TestUpdateClientWithInvalidArgs(t *testing.T) {
 	err := client.Update("", "wander@dev.com")
 	assert.Error(t, err, "name is required")
 }
+
+func TestAddAccountToClient(t *testing.T) {
+	client, _ := NewClient("Wander Douglass", "wander@dev.com")
+	account := NewAccount(client)
+	err := client.AddAccount(account)
+	assert.Nil(t, err)
+	assert.Equal(t, 1, len(client.Accounts))
+}
+
+func TestAddAccountToClientError(t *testing.T) {
+	client, _ := NewClient("Wander Douglass", "wander@dev.com")
+	client2, _ := NewClient("Wander Douglass", "wander@dev.com")
+
+	account2 := NewAccount(client2)
+	err := client.AddAccount(account2)
+	assert.Error(t, err)
+}
