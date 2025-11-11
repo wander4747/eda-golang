@@ -1,0 +1,10 @@
+services:
+  eda_go:
+    build:
+      context: .
+      dockerfile: ./.docker/Dockerfile.dev
+    container_name: eda_go
+    volumes:
+      - .:/app
+    tty: true
+    stdin_open: true

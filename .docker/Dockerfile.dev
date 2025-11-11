@@ -1,0 +1,10 @@
+FROM golang:1.25-alpine
+
+RUN apk update && apk add --no-cache
+RUN apk add curl
+
+WORKDIR /app
+
+RUN go install github.com/air-verse/air@latest
+
+CMD ["air", "-c", ".air.toml", "-d"]
