@@ -43,13 +43,13 @@ func TestUpdateClient(t *testing.T) {
 }
 
 func TestUpdateClientWithInvalidArgs(t *testing.T) {
-	client, _ := NewClient("Wander Douglass", "wander@dev.com")
+	client, _ := NewClient("Wander Douglas", "wander@dev.com")
 	err := client.Update("", "wander@dev.com")
 	assert.Error(t, err, "name is required")
 }
 
 func TestAddAccountToClient(t *testing.T) {
-	client, _ := NewClient("Wander Douglass", "wander@dev.com")
+	client, _ := NewClient("Wander Douglas", "wander@dev.com")
 	account := NewAccount(client)
 	err := client.AddAccount(account)
 	assert.Nil(t, err)
@@ -57,8 +57,8 @@ func TestAddAccountToClient(t *testing.T) {
 }
 
 func TestAddAccountToClientError(t *testing.T) {
-	client, _ := NewClient("Wander Douglass", "wander@dev.com")
-	client2, _ := NewClient("Wander Douglass", "wander@dev.com")
+	client, _ := NewClient("Wander Douglas", "wander@dev.com")
+	client2, _ := NewClient("Wander Douglass", "wander@dev.com.br")
 
 	account2 := NewAccount(client2)
 	err := client.AddAccount(account2)
