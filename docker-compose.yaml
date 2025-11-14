@@ -8,6 +8,8 @@ services:
       - .:/app
     tty: true
     stdin_open: true
+    ports:
+      - 1234:1234
 
   eda_mysql:
     image: mysql:8.0
