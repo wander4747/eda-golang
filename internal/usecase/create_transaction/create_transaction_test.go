@@ -6,7 +6,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/wander4747/eda/internal/entity"
+	"github.com/wander4747/eda/internal/event"
 	"github.com/wander4747/eda/internal/usecase/mocks"
+	"github.com/wander4747/eda/pkg/events"
 )
 
 func TestCreateTransactionUseCase_Execute(t *testing.T) {
@@ -31,7 +33,10 @@ func TestCreateTransactionUseCase_Execute(t *testing.T) {
 		Amount:        100,
 	}
 
-	uc := NewCreateTransactionUseCase(mockTransaction, mockAccount)
+	dispatcher := events.NewEventDispatcher()
+	eventCreated := event.NewTransactionCreated()
+
+	uc := NewCreateTransactionUseCase(mockTransaction, mockAccount, dispatcher, eventCreated)
 	output, err := uc.Execute(inputDto)
 	assert.Nil(t, err)
 	assert.NotNil(t, output)
