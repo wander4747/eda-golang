@@ -34,5 +34,6 @@ func (s *WebServer) Start() {
 	s.Router.Get("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("hello eda"))
 	})
+
 	http.ListenAndServe(s.WebServerPort, s.Router)
 }
