@@ -16,7 +16,16 @@ import (
 )
 
 func main() {
-	db, err := sql.Open("mysql", fmt.Sprintf("%s:%s@tcp(%s:%s)/%s?charset=utf8&parseTime=True&loc=Local", "root", "root", "eda_mysql", "3306", "wallet"))
+	dbHost := "eda_mysql"
+	dbPort := "3306"
+	dbUser := "root"
+	dbPass := "root"
+	dbName := "wallet"
+
+	dsn := fmt.Sprintf("%s:%s@tcp(%s:%s)/%s?charset=utf8&parseTime=True&loc=Local",
+		dbUser, dbPass, dbHost, dbPort, dbName)
+
+	db, err := sql.Open("mysql", dsn)
 	if err != nil {
 		panic(err)
 	}
@@ -25,8 +34,6 @@ func main() {
 	if err := db.Ping(); err != nil {
 		panic(err)
 	}
-
-	fmt.Println("Conectado ao banco com sucesso!")
 
 	eventDispatcher := events.NewEventDispatcher()
 	//eventDispatcher.Register("TransactionCreated", handler)

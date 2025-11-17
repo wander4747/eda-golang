@@ -2,6 +2,25 @@ POST http://localhost:1234/clients HTTP/1.1
 Content-Type: application/json
 
 {
-  "name": "Wander Douglas",
-  "email": "wander@dev.com"
+    "name": "Wander Douglas",
+    "email": "wander@dev.com"
+}
+
+###
+
+POST http://localhost:1234/accounts HTTP/1.1
+Content-Type: application/json
+
+{
+    "client_id": "d414cbc8-a962-4417-9c98-014cc3b9c367"
+}
+
+###
+POST http://localhost:1234/transactions HTTP/1.1
+Content-Type: application/json
+
+{
+    "account_id_from": "2293d53b-13fc-430c-81ae-d88595f692d7",
+    "account_id_to": "577e0c92-7670-4837-af8b-bb8fff089bab",
+    "amount": 1
 }
