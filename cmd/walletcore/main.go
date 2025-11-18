@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"database/sql"
 	"fmt"
 
@@ -13,6 +14,7 @@ import (
 	"github.com/wander4747/eda/internal/web"
 	"github.com/wander4747/eda/internal/web/webserver"
 	"github.com/wander4747/eda/pkg/events"
+	"github.com/wander4747/eda/pkg/uow"
 )
 
 func main() {
@@ -40,15 +42,24 @@ func main() {
 
 	clientDb := database.NewClientDB(db)
 	accountDb := database.NewAccountDB(db)
-	transactionDb := database.NewTransactionDB(db)
+
+	ctx := context.Background()
+	uow := uow.NewUow(ctx, db)
+
+	uow.Register("AccountDB", func(tx *sql.Tx) interface{} {
+		return database.NewAccountDB(db)
+	})
+
+	uow.Register("TransactionDB", func(tx *sql.Tx) interface{} {
+		return database.NewTransactionDB(db)
+	})
 
 	transactionCreatedEvent := event.NewTransactionCreated()
 
 	createClientUsecase := create_client.NewCreateClientUseCase(clientDb)
 	createAccountUsecase := create_account.NewCreateAccountUseCase(accountDb, clientDb)
 	createTransactionUsecase := create_transaction.NewCreateTransactionUseCase(
-		transactionDb,
-		accountDb,
+		uow,
 		eventDispatcher,
 		transactionCreatedEvent,
 	)
