@@ -1,13 +1,12 @@
-FROM golang:1.25-alpine
+FROM golang:1.25
 
-RUN apk update && apk add --no-cache \
+RUN apt-get update && apt-get install -y \
     curl \
-    gcc \
-    musl-dev \
-    sqlite \
-    sqlite-dev \
+    sqlite3 \
+    libsqlite3-dev \
     librdkafka-dev \
-    pkgconf
+    pkg-config \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
